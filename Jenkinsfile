@@ -38,6 +38,9 @@ binding.setVariable('upstreamProjects', [
   'hodgepodge', // <groupId>com.aoapps</groupId><artifactId>ao-hodgepodge</artifactId>
   'lang', // <groupId>com.aoapps</groupId><artifactId>ao-lang</artifactId>
   // No Jenkins: <groupId>org.apache.commons</groupId><artifactId>commons-lang3</artifactId>
+
+  // Test Direct
+  // No Jenkins: <groupId>junit</groupId><artifactId>junit</artifactId>
 ])
 
 // All projects that use this library declare and update versions for all transitive dependencies.
