@@ -37,7 +37,7 @@ along with ao-concurrent.  If not, see <https://www.gnu.org/licenses/>.
     shortTitle="Changelog"
     tocLevels="1"
     datePublished="2016-10-29T17:54:36-05:00"
-    dateModified="2026-01-31T17:13:31Z"
+    dateModified="2026-12-04T20:27:53Z"
   >
     <c:set var="latestRelease" value="4.1.0" />
     <c:if test="${
@@ -51,7 +51,14 @@ along with ao-concurrent.  If not, see <https://www.gnu.org/licenses/>.
         groupId="@{project.groupId}"
         artifactId="@{documented.artifactId}"
         scmUrl="@{project.scm.url}"
-      />
+      >
+        <ul>
+          <li>
+            Using new <code>TaskWrapper</code> API and registry to support greater dependency decoupling.
+            This removes the dependency on <core:link book="/hodgepodge" page="/index.jspx" />.
+          </li>
+        </ul>
+      </changelog:release>
     </c:if>
 
     <changelog:release

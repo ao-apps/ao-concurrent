@@ -23,9 +23,8 @@
 
 package com.aoapps.concurrent;
 
-import com.aoapps.hodgepodge.i18n.I18nThreadLocalCallable;
-import com.aoapps.hodgepodge.i18n.I18nThreadLocalRunnable;
 import com.aoapps.lang.RuntimeUtils;
+import com.aoapps.lang.concurrent.TaskWrappers;
 import com.aoapps.lang.concurrent.ThreadLocalCallable;
 import com.aoapps.lang.concurrent.ThreadLocalRunnable;
 import com.aoapps.lang.util.AtomicSequence;
@@ -692,19 +691,19 @@ public class Executors implements AutoCloseable {
   /**
    * Wraps the task with any other necessary tasks to prepare or cleanup for the task.
    *
-   * @see  I18nThreadLocalCallable This default implementation maintains internationalization context.
+   * @see  TaskWrappers#wrap(java.util.concurrent.Callable) This default implementation delegates to TaskWrappers.
    */
   protected <T> Callable<T> wrap(Callable<T> task) {
-    return new I18nThreadLocalCallable<>(task);
+    return TaskWrappers.wrap(task);
   }
 
   /**
    * Wraps the task with any other necessary tasks to prepare or cleanup for the task.
    *
-   * @see  I18nThreadLocalRunnable This default implementation maintains internationalization context.
+   * @see  TaskWrappers#wrap(java.lang.Runnable) This default implementation delegates to TaskWrappers.
    */
   protected Runnable wrap(Runnable task) {
-    return new I18nThreadLocalRunnable(task);
+    return TaskWrappers.wrap(task);
   }
 
   // </editor-fold>
